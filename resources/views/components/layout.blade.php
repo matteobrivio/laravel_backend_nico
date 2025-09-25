@@ -8,8 +8,17 @@
     <title>Document</title>
 </head>
 <body>
+     @if ($errors->any())
+            <div id="toast-errors" data-errors='@json($errors->all())'></div>
+        @endif
         <x-navbar/>
-
+        <div id="toast-errors"
+     data-errors='@json($errors->all())'>
+</div>
+        <div id="toast-data"
+            data-status="{{ session('status') ?? '' }}"
+            data-error="{{ session('error') ?? '' }}">
+        </div>
         <div class="min-vh-100">
             {{$slot}}
         </div>
